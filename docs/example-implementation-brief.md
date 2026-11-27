@@ -1,6 +1,8 @@
 # Example Implementation Brief: Backend Stale Greeting-Translation Lifecycle
 
-**Dispatch:** Sol sends this contract to a new Luna Max implementation thread.
+This historical v1 example illustrates scope and acceptance criteria for a backend change. For today's worker contract, use the [Subculture authoring reference](../skills/subculture/references/implementation-brief.md) or the [Bridge authoring reference](../skills/subculture-bridge/references/implementation-brief.md).
+
+The curator sends the contract to a fresh implementation chat.
 
 ## Mission and outcome
 
@@ -307,6 +309,6 @@ CURATOR ACTION: Independently verify in <CURATOR_THREAD_ID>
 
 ## Curator verification
 
-Sol inspects the actual implementation and call paths, maps every required acceptance criterion to
+The curator inspects the actual implementation and call paths, maps every required acceptance criterion to
 evidence, performs any missing focused checks, resolves integration issues, and issues the only
 acceptance verdict.

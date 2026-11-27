@@ -1,0 +1,4 @@
+interface:
+  display_name: "Subculture Bridge"
+  short_description: "Manual bridge to external agent harnesses"
+  default_prompt: "Use $subculture-bridge to prepare a manual copy-paste implementation handoff for an external agent harness."

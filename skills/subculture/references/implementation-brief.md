@@ -1,300 +1,297 @@
-# Implementation Brief Contract
+# Implementation brief authoring
 
-Read this file completely before creating each implementation thread. Use it to write exactly one
-ready-to-send first-message contract that lets a fresh worker begin without reconstructing the
-parent conversation. Keep normal execution silent and make the terminal result independently
-verifiable.
-
-This reference defines the contract only. It does not grant permission to create a thread, perform
-the implementation, or accept the result. The orchestrator must already have authorization under
-the main `subculture` protocol before dispatch.
-
-## Contents
-
-- [Authoring rules](#authoring-rules)
-- [Required contract](#required-contract)
-- [Mission and outcome](#mission-and-outcome)
-- [Original request](#original-request)
-- [Repository grounding and baseline](#repository-grounding-and-baseline)
-- [Exact scope](#exact-scope)
-- [Responsibility and workspace boundary](#responsibility-and-workspace-boundary)
-- [Inputs and locked decisions](#inputs-and-locked-decisions)
-- [Dependencies and integration contract](#dependencies-and-integration-contract)
-- [Implementation requirements](#implementation-requirements)
-- [Deliverables](#deliverables)
-- [Acceptance criteria and evidence](#acceptance-criteria-and-evidence)
-- [Stop and escalation conditions](#stop-and-escalation-conditions)
-- [Communication protocol](#communication-protocol)
-- [Terminal report format](#terminal-report-format)
-- [Curator verification](#curator-verification)
-- [Output discipline](#output-discipline)
+Read this reference before the first/new implementation contract. Reuse it while available in
+context; reread when it changed or was lost, not mechanically before every dispatch.
+The curator must first inspect the actual project and settle material architecture/product choices.
+This reference does not expand authorization or replace the main skill's transport/ownership rules.
 
 ## Authoring rules
 
-1. Inspect the repository and applicable instructions before filling in technical details. Use
-   exact paths, symbols, commands, interfaces, and current behavior when they are known.
-2. Preserve the user's requested outcome. Separate verified facts, user requirements, fixed
-   decisions, preferred patterns, assumptions, open decisions, and non-goals. Label repository
-   facts as verified and never present an assumption as an observed fact.
-3. Do not invent product behavior, architecture, file ownership, numeric targets, commands, or
-   APIs. If a missing decision can change correctness or scope, mark it as a blocking question
-   for the curator before dispatch.
-4. Make the contract concrete enough that two implementers would produce materially equivalent
-   results. Replace vague terms such as “robust”, “clean”, “polished”, “handle errors”, or “as
-   needed” with observable behavior, bounds, or an explicit human-review decision.
-5. Prefer one bounded vertical implementation slice over a broad checklist. Include only
-   acceptance evidence relevant to the promised behavior.
-6. Put all required context in this first message. Do not plan to send missing context through
-   routine progress updates.
+Preserve the user's outcome and distinguish verified facts, requirements, locked decisions,
+preferences, assumptions and worker discretion. Include the causal context that helps implementation,
+not a transcript of the curator's discovery. There is no length or file-count limit.
+Do not shorten important invariants to satisfy a token budget.
+
+A fresh worker needs enough context to act independently; this does not require copying every
+repository instruction or source body. A continuing worker needs only changed goals, facts,
+decisions, ownership and evidence requirements. New workers start with CONTEXT_MODE: FRESH; do not
+assume they inherit curator history. Use CONTINUING for the same worker when its relevant context
+is available. Supply missing facts and explicitly supersede outdated decisions.
+
+Begin the first worker contract with this role instruction, filled with the actual destination:
+
+You are the implementation worker, not the curator. Implement only the assignment below.
+Main/curator thread: [actual curator thread identifier/link]. Subculture orchestration instructions
+describe that curator's duties; they do not assign you the curator role. Do not create/fork tasks,
+delegate work, issue worker contracts, accept phases or select the next mission phase.
+Your terminal handoff is the implementation report delivered to that curator through
+send_message_to_thread, not a new implementation contract or user-facing acceptance verdict.
+Contact the curator earlier only for a concrete blocker or necessary decision.
+
+Include this role boundary in recovery context if it is lost. If the worker detects role confusion,
+stop orchestration actions and recover its issued assignment; ask the named curator if that assignment
+cannot be established. Do not invent a new curator or worker destination.
+
+After that role preamble, give each contract a heading with the readable mission name and worker
+assignment: "# <mission name> — <worker assignment> — <phase/correction>". Keep the mission name
+consistent across continuations; a project name or MISSION_ID alone is not that readable name.
+In the first contract include "Chat title: <mission name> — <worker assignment>" and use that title
+in create_thread.title. Do not add a separate renaming or naming-verification step.
+
+MUST_INSPECT names entry symbols, current patterns or missing instructions needed to verify the
+implementation approach. Explain why a document is needed and narrow a large document to the
+relevant section. OPTIONAL_REFERENCES are consulted only when a dependency, contradiction or
+missing fact requires them. Neither list is a completion checklist to read in full.
+
+Obey applicable injected AGENTS.md instructions; do not copy them or ask for another read just
+because the template has an instructions field. Check additional scoped instructions when entering
+a new area. If the external environment has not supplied instructions, load the missing applicable
+ones once. When indexed, use a targeted CodeGraph query before broad file searching.
+Once the next correct implementation step is clear, implement and inspect further dependencies
+as needed. Do not require understanding the entire subsystem before a local edit.
 
 ## Required contract
 
-Return one Markdown block with these sections. Omit a section only when it is genuinely not
-applicable and state the reason briefly.
+Use the following information groups, merging or expanding headings when that improves clarity.
+Only identity fields below have fixed spelling for optional mechanical validation. No filler
+"not applicable" paragraphs are required for absent dependencies or non-UI work.
 
-```text
-# Implementation Brief: <short task name>
+CONTRACT_KIND: INITIAL or PHASE
+PROTOCOL_VERSION: 2
+MISSION_ID: a stable descriptive mission ID
+PHASE_ID: a stable phase ID
+CONTEXT_MODE: FRESH or CONTINUING
 
-## Mission and outcome
-## Original request
-## Repository grounding and baseline
-## Exact scope
-## Responsibility and workspace boundary
-## Inputs and locked decisions
-## Dependencies and integration contract
-## Implementation requirements
-## Deliverables
-## Acceptance criteria and evidence
-## Stop and escalation conditions
-## Communication protocol
-## Terminal report format
-## Curator verification
-```
+When a master plan is used, also include MASTER_PLAN: its accessible path and current version/phase,
+or the inline current mission state when the worker cannot access that file.
 
-### Mission and outcome
+### Mission and scope
 
-State the single user- or system-visible result this task must create. Name the intended consumer
-and why the result matters. Do not describe a solution before stating the outcome.
+State the concrete user/system outcome, preserve relevant user intent, and identify the phase's
+contribution to the master outcome. Include explicit non-goals where likely scope confusion exists.
+Define deliverables and completion, not only a list of files or activities.
 
-### Original request
+### Baseline and ownership
 
-Quote or faithfully preserve the relevant user request. Clearly label any interpretation added by
-the curator. Do not silently narrow or expand the requested result.
+Give the actual workspace, baseline/dirty-state facts, primary responsibility and known competing
+owners. Reference the master plan and version/current phase when present. Shared interfaces,
+schemas/migrations, generated artifacts, manifests and integration require one owner or sequencing.
+Authorize necessary adjacent changes within the outcome, with reporting and no active-owner conflict.
+Identify already authorized shared changes explicitly so the worker does not ask permission again.
+Escalate unexpected crossings or unresolved consequential choices, not every manifest edit already
+included in the plan. No opportunistic cleanup, broad formatting or user-change reversal.
 
-### Repository grounding and baseline
+Use one baseline revision and the actual starting dirty-state facts. Add another revision only
+when it has a distinct role; do not repeat one hash under several base/head labels. State how
+the curator will access the implementation for review/integration. A shared local checkout needs
+no export; a separate inaccessible environment needs an agreed code/artifact transfer.
 
-Give the fresh agent the minimum verified context it needs:
+### Decisions and implementation context
 
-- project/repository root and applicable `AGENTS.md` or local instructions;
-- relevant existing files, symbols, interfaces, schemas, tests, and analogous patterns;
-- runtime or environment entry points;
-- exact commands for focused checks and, when justified, broader checks;
-- baseline revision or working-tree assumption when diff identity matters.
+Give the verified relevant behavior, entry points/patterns, MUST_INSPECT, optional references, locked
+decisions, permitted discretion and real dependencies. A proposed interface must be identified as
+proposed, not an existing API. Do not invent commands, revisions, numeric targets or repo behavior.
+Include relevant lifecycle, ordering, failure, persistence and compatibility invariants explicitly
+when they matter. Do not enumerate hypothetical edge cases unrelated to the change.
 
-Tell the agent what to read first. Link or name large source artifacts instead of pasting
-irrelevant bodies into the prompt.
+When a phase changes how previously saved work is recognized or resumed, name the accepted
+version that must still open or continue. Use a saved artifact from that version where available.
+A change to its promised compatibility belongs in the curator's decision before implementation.
 
-### Exact scope
+For changes spanning responsibilities, settle module placement and consequential ownership choices
+before handoff. Where correctness depends on resource/data lifetime, use the current implementation
+to identify the operation, its owner, the event that transfers responsibility, and who completes
+or releases it on the relevant success, failure and cancellation paths. Distinguish obtaining a
+handle, scheduling work, accepting it and publishing a result when those are separate events.
+State the chosen boundaries in the existing design section; leave routine details to the worker.
+"Find the right owner" is not a settled decision when that choice determines correctness.
 
-Define:
+When adding supporting work to an existing operation, decide its failure policy explicitly where
+it can affect the primary outcome. State whether failure must fail the operation or preserve the
+primary result, how partial supporting effects are handled, and how any loss becomes observable.
+Sharing a transaction or error channel does not by itself settle that policy. Preserve intentional
+atomicity and failure semantics; do not silently swallow failures or couple unrelated outcomes.
 
-- the behavior and surfaces to implement;
-- explicit non-goals and adjacent work that must not be touched;
-- edge cases, failure/recovery behavior, invariants, and compatibility rules;
-- fixed, preferred, and open implementation choices;
-- any quantitative limits or performance/security/accessibility obligations.
+For broad cross-layer work, establish the design against a representative path through its actual
+terminal consumer before propagating it across adapters. Instruct the worker to stabilize that
+path and the needed shared/public contract first, then extend the implementation to the remaining
+paths. This is internal sequencing within the same assignment, without an extra approval or relay.
+If that path reports success for an effect performed by another component, connect the success
+claim to the effect of the same request. For example, "queued" needs evidence that the queue
+accepted that job. Separate passing checks on either side leave that handoff unverified.
 
-Use a task boundary, not a list of departments. If the task is not ready to implement, stop the
-brief and surface the blocking decision instead of disguising discovery as implementation.
+When reuse matters, name the existing responsibility owner and the guarantees to preserve, such as
+transaction scope, lifetime or canonical state projection. Specify whether to extend that owner,
+extract a coherent shared responsibility or add an adapter at its boundary. Naming a helper is not
+enough if calling it outside its owning mechanism loses those guarantees. Keep verified paths and
+interfaces distinct from proposed ones.
 
-### Responsibility and workspace boundary
+Require coherent modules and functions: avoid accumulating unrelated transport, domain, persistence
+and coordination logic in one handler or component. Do not introduce a competing state owner or
+duplicate path that bypasses the agreed mechanism; avoid speculative frameworks.
 
-State the following explicitly:
+For UI, include UI_DESIGN describing intent, existing patterns, hierarchy/layout, relevant states,
+restraint and rationale. Follow the UI design reference as curator before writing this part.
+Require the worker to follow applicable repo design instructions and the specified pattern.
+No manual UI testing, image review or visual approval requirement.
 
-- **Primary responsibility area:** the modules, behavior, and likely files or artifacts the agent
-  owns for the outcome. Use paths and symbols for orientation, not as a rigid per-file allowlist.
-- **Shared and coordination boundaries:** known files, contracts, schemas, migrations, registries,
-  generated outputs, lockfiles, manifests, production state, or external systems that may overlap
-  with other work or require curator coordination.
-- **Safe implementation discretion:** the agent may change adjacent files when that change is
-  necessary for the requested behavior, stays within the task's purpose, and does not conflict with
-  another active owner's work. It must name such changes in the terminal report.
-- **Integration owner:** who owns shared changes, cross-cutting decisions, final integration, and
-  conflict resolution.
+### Optional method hints
 
-If another task owns an overlapping surface, mark the dependency and do not authorize concurrent
-edits there. The agent must contact the curator before changing another active owner's area, a
-shared public contract, schema, migration, lockfile, manifest, production state, external system,
-or making a destructive or irreversible change. Same-project execution does not remove write
-conflicts. Do not authorize opportunistic refactors, repository-wide formatting, or unrelated cleanup.
+If a named skill adds a useful method, include one short stage-specific hint using its exact name,
+not a path/link. For example: "For focused review, use code-reviewer if available."
+Include mandatory behavior in the contract itself. Do not require a routing schema, catalog search
+or a report of skills used. Reuse loaded guidance; resolve any conflict as curator. Suggested skills
+cannot expand scope, authority, delegation, checks or UI acceptance gates. Completion verification
+uses the built-in protocol below rather than an additional generic verification skill.
 
-### Inputs and locked decisions
+### Acceptance and checks
 
-List the exact input artifacts and their revision/version, upstream outputs already accepted,
-interfaces that are frozen, dependencies that must be complete first, and decisions the agent
-must not re-decide. Identify any allowed implementation latitude.
+Use stable AC IDs with observable expected behavior and evidence. Include scenario/trigger and
+important prohibited side effects when needed. Mark Required versus advisory work accurately.
+Avoid duplicating every requirement across multiple sections.
 
-Include the actual main/curator thread destination:
+For a concrete scale/resource requirement, identify the property and the boundary that evidence
+must establish. A per-step limit does not establish a bound over the whole operation: intermediate
+collections, buffering and retained state may dominate. Distinguish compact metadata from full
+payloads when that affects the bound. Use sufficient existing inspection or focused evidence for
+the promised property; do not impose a benchmark, process measurement or numeric target by default.
 
-```text
-Main/curator thread: <filled absolute thread link or thread identifier>
-```
+For user-facing histories or generated reports, separate completeness of recorded facts from what
+the reader needs repeated. Specify meaningful changes, necessary initial state and routine unchanged
+observations that should stay quiet or remain diagnostic. A short representative progression can
+settle this in the existing output example; "complete but compact" alone leaves the policy ambiguous.
 
-The orchestrator must replace the placeholder with the actual main-thread link or identifier
-before dispatch. The child must use that thread for every blocker question and its one terminal
-report. Do not put model selection or reasoning settings in the implementation contract; the
-orchestrator applies them when creating the thread.
+Name focused verification commands and already accepted evidence in the contract. Include a broad
+or expensive gate only for an explicit user/repository requirement or a concrete risk that a smaller
+supported check cannot establish. State that reason and when the gate is needed; a final integration
+gate is not an instruction to run it after every local edit. Do not copy the repository's command
+inventory into the mandatory checks.
 
-### Dependencies and integration contract
+Prefer a supported runner's existing namespace/isolation options. If they are insufficient, choose
+a bounded reusable harness change or sequence execution before ordering a separate harness copy
+for each worker. Isolated data/container names do not provide isolated RAM/disk capacity.
+Include real execution constraints in the contract, not a new scheduling or locking framework.
 
-Describe what this task consumes and what later work will consume from it. For each dependency,
-state `blocked by`, `can run in parallel with`, or `blocks`. Define interfaces, schemas, event
-shapes, filenames, exported symbols, or other handoff forms that must remain stable.
+### Stop and report
 
-If the task produces a reusable artifact, name its owner, location, identity/version, and how the
-curator will integrate it.
+Stop dependent work for missing necessary authority/input, contradictory locked decisions,
+unresolved material design or ownership conflicts, or an environment/capability blocker.
+State evidence checked, impact, options and the actual decision needed. Continue unaffected safe
+work when it cannot invalidate the pending decision. Resolve routine implementation choices locally.
+No further delegation without explicit user authorization.
 
-### Implementation requirements
+### Built-in worker completion verification
 
-Give an ordered internal route with enough detail to execute:
+Include this protocol in each fresh worker contract; continuing workers retain it with their
+current contract. It replaces generic completion-verification skill routing.
 
-1. inspect the named context and confirm the task is ready;
-2. implement the smallest complete slice within the primary responsibility area, using the allowed
-   adjacent-change discretion when necessary;
-3. add or update focused tests/checks required by the acceptance criteria;
-4. run the exact verification commands and capture their real output;
-5. inspect the final diff for scope drift, unjustified adjacent changes, coordination violations,
-   and unfinished work.
+Before returning a terminal report:
+1. Review your diff against the issued contract and locked decisions. Inspect affected callers,
+   dependencies and failure paths where needed to establish the changed behavior or investigate a
+   concrete defect. Resolve established material defects and disclose remaining concerns; do not
+   turn self-review into a fresh subsystem audit or speculative hardening task.
+   Inspect removed or weakened regression assertions in that same diff: preserve existing behavior
+   coverage unless the agreed behavior changed. Adding one scenario does not justify replacing an
+   unrelated suite. Inspect module boundaries and obsolete paths in the changed code.
+2. Support readiness claims with code/artifact inspection or observed check results for the checked
+   state. When citing a test as behavioral evidence, confirm it actually exercises that behavior;
+   compilation, zero selected tests or an excluded harness do not establish a behavioral pass.
+3. Reuse completed checks when their relevant source, config, dependencies and generated inputs
+   still match. Use focused checks during implementation and run required broad/final gates on the
+   settled implementation, unless an explicit instruction requires them earlier. Batch compatible
+   focused cases through an existing supported runner when they share an expensive build. Execute
+   only the smallest sufficient checks for missing, changed or contradictory evidence. Before
+   repeating a check, explain the concrete reason once in ordinary prose beside the command.
+   Finishing a phase, writing a report or resuming after compaction does not invalidate evidence.
+   Disk/memory exhaustion is an environment blocker:
+   stop affected heavy checks and report it instead of repeatedly launching the same build.
+4. Report the actual checked state, commands/results, post-check changes and unresolved gaps using
+   the terminal format below. Keep failed, skipped required and invalidated results explicit.
+   The worker hands off for curator review; it does not declare phase or mission acceptance.
 
-These are execution steps, not progress-report checkpoints. The agent should not message the
-curator after each step.
+Complete a known, feasible Required item within the current contract instead of returning it as
+a concern merely to receive a rework instruction. If authority, a material decision, capability or
+environment prevents completion, return BLOCKED with the completed part and exact obstacle.
+READY_WITH_CONCERNS is for residual concerns that do not negate Required completion or an explicitly
+agreed partial handoff. An open case awaiting curator verification alone is not incomplete work.
 
-### Deliverables
-
-List concrete outputs, including changed files or artifact paths, tests, migrations or generated
-outputs when applicable, documentation that must stay synchronized, and the expected final state.
-Do not count a plan, placeholder, screenshot of a command, or unintegrated generated file as a
-finished implementation unless the task explicitly asks for it.
-
-### Acceptance criteria and evidence
-
-Write independent, observable criteria. For each criterion use:
-
-```text
-AC-<n>: <observable result>
-- Scenario: <starting state and relevant inputs>
-- Action: <single trigger or operation>
-- Expected: <observable result>
-- Must not: <important prohibited side effect, if any>
-- Evidence: <exact test, command, runtime observation, diff, or artifact>
-- Priority: Required | Important | Optional
-```
-
-Map every Required criterion to evidence. Prefer real runtime or public-boundary evidence over
-implementation claims. Include negative, error, boundary, persistence, compatibility, or
-accessibility checks only when the task makes them relevant.
-
-The worker may self-check, but its self-report is not final acceptance. The curator performs the
-independent final verification after the worker reports completion.
-
-### Stop and escalation conditions
-
-The agent must stop and contact the curator only when:
-
-- a required input, authority, dependency, or acceptance decision is missing;
-- the task would require taking over another active owner's responsibility area or changing a
-  shared contract;
-- repository behavior contradicts a locked decision or the requested outcome;
-- a security, data-loss, migration, public-API, destructive, or irreversible choice is unresolved;
-- verification cannot establish a Required criterion;
-- the implementation is blocked by a capability or environment failure it cannot safely resolve.
-
-The escalation message must state the exact question/blocker, evidence already checked, options if
-known, and the decision needed. Do not send a vague “I am stuck” message.
-
-### Communication protocol
-
-This is a terminal-communication contract:
-
-- Do **not** send progress updates, phase summaries, acknowledgements, or “still working” notes
-  to the main thread.
-- Continue working silently while the task is within scope and unblocked.
-- Do not create, fork, or delegate to another thread or agent. If additional delegation appears
-  necessary, request explicit user authorization through the main/curator thread.
-- Message the curator/main thread only when a decision or answer is required, or when the terminal
-  result is ready.
-- Use the supplied curator thread link for both cases. Do not report completion only in a child
-  thread, a local log, or an unrelated channel.
-- When the terminal result is ready, call `send_message_to_thread` with the supplied main/curator
-  thread as its target and the complete terminal report as its message. Confirm the tool call
-  succeeds before ending the task. Delivering the report by any other means—including only in this
-  child thread or as a link for the curator—is not a handoff.
-- Finishing the implementation without a successful `send_message_to_thread` delivery is a protocol
-  violation and does not constitute a valid handoff to the curator.
-- Do not declare the work accepted, merged, complete for the whole project, or safe to ship. The
-  curator owns those judgments.
+Explain necessary adjacent changes. Include the complete terminal communication/report instructions
+below in a fresh handoff. Continuations inherit them unless context has changed.
 
 ### Terminal report format
 
-When blocked, report:
+STATUS: READY_FOR_CURATOR_VERIFICATION | READY_WITH_CONCERNS | BLOCKED
+MISSION_ID / PHASE_ID: identities from the contract
+OUTCOME: implemented user/system behavior
+CHANGED: files/artifacts and purpose; explain necessary adjacent changes
+ACCEPTANCE EVIDENCE: Required AC to inspected code/test/artifact evidence
+CHECKED_STATE: workspace, baseline and actual tested working-state identity
+CHECKS RUN: exact commands, exit statuses and observed results; failures, omitted required checks and material gaps
+POST_CHECK_CHANGES: none, or actual changed inputs and affected evidence
 
-```text
-STATUS: BLOCKED | NEEDS_CONTEXT | NEEDS_DECISION
-QUESTION/BLOCKER: <precise statement>
-EVIDENCE CHECKED: <paths, commands, or observations>
-IMPACT: <what cannot proceed or may be wrong>
-OPTIONS: <known options and trade-offs, if any>
-DECISION NEEDED FROM: curator in <main-thread link>
-```
+Add unresolved concerns/blockers and consequential plan proposals when present. Omit empty optional
+sections. Do not repeat acceptance disclaimers or a generic instruction telling the curator to review.
+End the report with a human-readable "Worker chat: <title>" line in the user's language so the
+relayed result is easy to locate. Use the current title when known; otherwise use the contract's
+suggested title explicitly marked as such, rather than claiming it is the actual title. No separate
+title-discovery or verification call is needed. Keep any required relay instruction last.
 
-When the implementation is ready, send this report once to the supplied main/curator thread. Merely
-printing it in the child thread does not satisfy the contract:
+For a committed clean state, commit identity may suffice. For uncommitted work, HEAD alone is not
+the tested state: report a scoped diff/artifact identity when available, and explicitly describe
+post-test changes. Do not demand a repo-wide hashing process or invent identity precision.
+Existing valid evidence is reused; final acceptance still belongs to the curator.
 
-```text
-STATUS: READY_FOR_CURATOR_VERIFICATION | READY_WITH_CONCERNS
-OUTCOME: <what was implemented>
-CHANGED: <files/artifacts and concise purpose>
-ACCEPTANCE EVIDENCE: <AC -> command/result or runtime/artifact evidence>
-CHECKS RUN: <exact commands and results>
-SCOPE/RESPONSIBILITY: <confirm boundaries and explain necessary adjacent changes or deviations>
-UNRESOLVED: <none, or precise risks/gaps>
-CURATOR ACTION: Independently verify, then accept, make a bounded curator correction, request focused rework, or escalate in <main-thread link>
-```
+Keep one authoritative report, in the assigned plan section or the terminal handoff, and refer to
+existing command logs where needed. Do not automatically create a separate report file, runbook,
+full-log copy and source manifest for each phase. Request an extra artifact only for a concrete
+operational, transfer or reproducibility need. A clean tested commit needs no additional file-hashing
+ceremony. Different phases need not inherit each other's documentation deliverables.
 
 ### Curator verification
 
-The curator must perform the final verification after receiving a terminal report:
+The curator inspects code/diff and relevant dependencies, maps Required ACs to evidence and follows
+the verification reference. It reuses valid worker tests and repeats only missing/invalidated
+checks for an explicit reason. Small low-risk corrections may be made directly; material worker
+corrections use the focused rework reference. Phase acceptance does not complete remaining phases.
 
-1. Inspect the implementation code, actual diff, changed artifacts, call paths, and responsibility
-   boundaries.
-2. Compare every Required acceptance criterion with the code and the worker's exact evidence.
-3. Run only lightweight, focused checks or a narrow runtime probe when code review and existing
-   evidence do not establish a criterion. Do not repeat an expensive full suite or long end-to-end
-   run already completed by the worker unless its evidence is missing, stale, contradictory, the
-   code changed afterward, or a material risk cannot be resolved otherwise.
-4. Check for scope drift, hidden placeholders, broken contracts, and unreported risks.
-5. After all accepted work is integrated, perform one final adversarial pass and create one
-   combined list of up to three material checks. Select candidates from both: (a) contract
-   obligations the implementation may have missed or failed to satisfy, and (b) concrete
-   product-logic risks the implementation may have introduced or left unresolved.
-6. Ground each candidate in a specific contract clause, changed path, state transition, error
-   path, integration boundary, or other concrete signal from the task. Rank candidates by credible
-   likelihood and user/product impact. Do not pad the list with speculative or negligible risks,
-   including 0.1–0.5% edge cases with no material product consequence. A simple task may produce
-   zero or one check. For every selected item, record its category, hypothesis, concrete reason it
-   is credible, direct code inspection or lightweight targeted verification, evidence, result
-   (`PASS`, `FAIL`, or `BLOCKED`), and required rework. Do not rerun a heavy suite merely to fill
-   this check when the worker already supplied exact results. `BLOCKED` or `UNVERIFIED` is not a
-   pass. This is one combined cap of three items, not three per category.
-7. Issue one verdict: `ACCEPTED`, `FOCUSED_REWORK`, `REJECTED`, or `BLOCKED`; repeat the relevant
-   checks after any rework.
+### Communication protocol
 
-The curator may make a bounded correction itself under the main skill's ownership rule or send a
-focused rework brief containing only the failed criteria and evidence. The worker's test results are
-reusable evidence, while final acceptance still requires the curator to inspect the implementation
-code and its product logic.
+A fresh contract must include the real Main/curator thread identifier/link, filled before creation.
+Apply model/reasoning settings through create_thread, not inside the implementation prompt.
+
+Include the following assignment rule in a fresh contract and recover it after compaction:
+Before reading a new target or changing root/branch, compare each follow-up with your own last
+accepted assignment and report. New IDs and CONTEXT_MODE: FRESH do not themselves reassign you.
+Stop and tell the curator/user when the material belongs to another worker; do not switch to that
+worker's checkout or repair its branch. Conditional "if this is yours, do it" is not reassignment.
+An explicit reassignment may establish a new boundary. A next phase must be addressed to you and
+identify the prior assignment/report it continues; changing PHASE_ID alone does not establish that.
+Use your issued assignment and own report as anchors. A stale local plan status or missing new
+handoff ID alone does not invalidate a matching continuation; resolve genuine scope/decision conflicts.
+For the correct assignment in the assigned checkout, use the requested existing branch when safe:
+no foreign dirty changes, active-owner conflict or incompatible baseline. Otherwise report the
+specific blocker. Do not reset, force-switch or alter sibling checkouts to make the text match.
+
+The worker stays silent to the curator while unblocked. No routine acknowledgements or progress.
+Do not create/fork tasks or use internal subagents. For a blocker, send the exact question, evidence,
+impact and needed decision to the supplied curator with send_message_to_thread.
+For a blocker, state whether unaffected work continues or implementation is stopped for handoff.
+For a terminal result, use that tool to deliver the complete report to the actual curator and
+confirm success before ending. Printing it only in the worker task is not a valid handoff.
+If delivery fails, clearly expose the transport blocker; do not claim successful delivery.
+The worker never declares acceptance, integration, merge readiness or project-wide completion.
+Ownership transfers only on the valid terminal handoff or an explicit coordinated transfer.
 
 ## Output discipline
 
-Return the briefing prompt only, ready to paste into the first message of the implementation
-thread. Do not append a second planning essay, a generic orchestration guide, or a progress plan.
+Use CONTRACT_KIND: AMENDMENT for an authorized addition or clarification to the same active
+assignment. Identify the prior contract/report it continues, state the delta and what it preserves,
+and keep the mission/phase and rework count. It does not restart implementation or imply that
+earlier work failed. An already authorized addition may share a correction message when clearly
+separated from defects. Resolve genuinely new authority or consequential decisions before dispatch;
+routine evolving requirements need no extra approval exchange or repeated initial brief.
+
+The initial prompt is one self-contained contract with the relevant verified research, not the
+curator's discovery transcript. Do not append a second planning essay.
+A same-worker follow-up is a delta, not a repeated initial brief. The curator ends the turn after
+dispatching the current frontier; the worker alerts it only for blockers or the terminal handoff.
