@@ -59,9 +59,6 @@ reuse it when already in context.
 Different worktrees do not make changes to the same operation independent. For overlapping
 admission, state transitions, recovery or publication, settle the shared interface/order and owner
 or sequence the dependent portion. A shared filename alone does not prevent parallel work.
-Separate test namespaces do not reserve host RAM or disk. Where resources constrain execution,
-include an explicit arrangement for sequential heavy checks in the contracts. Do not add worker
-coordination messages or polling to implement that arrangement.
 
 Set CONTEXT_MODE: FRESH for a new worker or unknown/unavailable history. Set CONTINUING only when
 the recipient is known to retain the previous contract. Continuing phases carry their actual delta,
@@ -153,8 +150,10 @@ a round counter alone is not a blocker and cannot justify accepting defects.
 
 Use ACCEPTED, FOCUSED_REWORK, REJECTED or BLOCKED and distinguish phase from master outcome.
 Record the decision/evidence in the plan. Never send the worker ACCEPTED, thanks or an acknowledgement.
-If accepted work is an intermediate phase, prepare the next ready bounded phase immediately in the
-same response as the single copyable next contract. Put any relevant continuation status inside it.
+When the next authorized implementation slice has stable interfaces and decisions, prepare its
+single copyable contract in the same response. Hold only work that requires the unresolved behavior
+or evidence. Carry any pending required checks into the acceptance they affect, and put relevant
+continuation status inside the block.
 If a user-owned decision blocks that next phase, ask the user plainly rather than fabricating a
 message for an idle worker. A genuine worker action still uses the relay block.
 Only declare master completion after all Required phases and integrated acceptance are established.

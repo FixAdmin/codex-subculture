@@ -82,9 +82,9 @@ registries, generated outputs, manifests and lockfiles one owner or explicit seq
 Different worktrees do not make changes to the same operation independent. For overlapping
 admission, state transitions, recovery or publication, settle the shared interface/order and owner
 or sequence the dependent portion. A shared filename alone does not prevent parallel work.
-Separate namespaces protect test data, not host RAM or disk. When resources constrain execution,
-sequence heavy checks even if implementation runs in parallel; include that arrangement in dispatch.
-Dispatch dependent implementation only after its prerequisite is accepted.
+Start the next authorized implementation slice when the interfaces and decisions it relies on are
+stable enough to use. Hold only work that requires the unresolved behavior or evidence. Carry any
+pending required checks into the acceptance they affect.
 No extra exploratory, review, replacement or nested tasks without explicit user authorization.
 
 Begin the first contract with the worker-role instruction from the implementation brief. Name the

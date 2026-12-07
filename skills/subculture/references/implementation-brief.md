@@ -169,8 +169,9 @@ inventory into the mandatory checks.
 
 Prefer a supported runner's existing namespace/isolation options. If they are insufficient, choose
 a bounded reusable harness change or sequence execution before ordering a separate harness copy
-for each worker. Isolated data/container names do not provide isolated RAM/disk capacity.
-Include real execution constraints in the contract, not a new scheduling or locking framework.
+for each worker. Choose checks by their actual setup and build cost as well as the number of
+selected cases. If a focused filter still builds the same large test target, batch affected cases
+that can share that build. Use project-supported reuse and isolation options where applicable.
 
 ### Stop and report
 
@@ -203,8 +204,9 @@ Before returning a terminal report:
    only the smallest sufficient checks for missing, changed or contradictory evidence. Before
    repeating a check, explain the concrete reason once in ordinary prose beside the command.
    Finishing a phase, writing a report or resuming after compaction does not invalidate evidence.
-   Disk/memory exhaustion is an environment blocker:
-   stop affected heavy checks and report it instead of repeatedly launching the same build.
+   If a check cannot run, look for a supported narrower check or existing evidence for the same
+   behavior. Continue feasible implementation and other relevant checks. Record what remains
+   unverified for the curator, so only the acceptance that needs that evidence stays pending.
 4. Report the actual checked state, commands/results, post-check changes and unresolved gaps using
    the terminal format below. Keep failed, skipped required and invalidated results explicit.
    The worker hands off for curator review; it does not declare phase or mission acceptance.
