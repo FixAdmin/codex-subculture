@@ -203,12 +203,6 @@ supported check cannot establish. State that reason and when the gate is needed;
 gate is not an instruction to run it after every local edit. Do not copy the repository's command
 inventory into the mandatory checks.
 
-Prefer a supported runner's existing namespace/isolation options. If they are insufficient, choose
-a bounded reusable harness change or sequence execution before ordering a separate harness copy
-for each worker. Choose checks by their actual setup and build cost as well as the number of
-selected cases. If a focused filter still builds the same large test target, batch affected cases
-that can share that build. Use project-supported reuse and isolation options where applicable.
-
 ### Stop and report
 
 Stop dependent work for missing necessary authority/input, contradictory locked decisions,
